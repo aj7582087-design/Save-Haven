@@ -1,0 +1,81 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safe-Haven | Refugee Application</title>
+    <link rel="stylesheet" href="{% static 'accounts/css/style.css' %}">
+</head>
+<body class="form-body">
+    <div class="form-container">
+        <h1>Application Form</h1>
+        <p class="form-subtitle">Please fill in your details carefully</p>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <input type="text" name="full_name" placeholder="Full name" required>
+            </div>
+
+            <div class="form-group">
+                <input type="tel" name="phone" placeholder="Phone number" required>
+            </div>
+
+            <div class="form-group">
+                <label class="date-label">Date of Birth</label>
+                <input type="date" name="date_of_birth" required>
+            </div>
+
+            <div class="form-group">
+                <textarea name="request_letter" placeholder="Refugee request letter" required></textarea>
+            </div>
+
+            <div class="file-grid">
+                <div class="file-item">
+                    <label>Death proof</label>
+                    <input type="file" name="death_proof">
+                </div>
+
+                <div class="file-item">
+                    <label>Nationality card</label>
+                    <input type="file" name="nationality_card">
+                </div>
+
+                <div class="file-item">
+                    <label>Current address proof</label>
+                    <input type="file" name="current_address_proof" required>
+                </div>
+
+                <div class="file-item">
+                    <label>Old address proof</label>
+                    <input type="file" name="old_address_proof" required>
+                </div>
+
+                <div class="file-item">
+                    <label>Birth certificate</label>
+                    <input type="file" name="birth_certificate" required>
+                </div>
+
+                <div class="file-item">
+                    <label>Identity photo</label>
+                    <input type="file" name="identity_photo" accept="image/*" required>
+                </div>
+
+                <div class="file-item">
+                    <label>Family authorization</label>
+                    <input type="file" name="family_authorization" required>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit Application</button>
+            <a href="{% url 'home' %}" class="back-link">Back to Home</a>
+        </form>
+    </div>
+</body>
+</html>
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <button type="submit">Envoyer le dossier</button>
+</form>

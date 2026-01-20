@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Your App</title>
+
+    <link rel="stylesheet" href="{% static 'accounts/css/auth.css' %}">
+</head>
+
+<body class="auth-body">
+
+    <div class="auth-center">
+        <div class="auth-card">
+            <h1>register</h1>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {% if error %}
+                    <div class="error">{{ error }}</div>
+                {% endif %}
+
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" name="username" id="username" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="email">Email</label>
+                    <input type="email" name="email" id="email" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="password1">Password</label>
+                    <input type="password" name="password1" id="password1" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="password2">Confirm Password</label>
+                    <input type="password" name="password2" id="password2" required>
+                </div>
+
+                <button type="submit">Create Account</button>
+
+                <div class="footer-text">
+                    Already have an account?
+                    <a href="{% url 'login' %}">Login</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

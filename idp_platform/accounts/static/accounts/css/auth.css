@@ -1,0 +1,110 @@
+/* 1. Reset indispensable pour supprimer les marges par défaut */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* 2. On s'assure que le body prend toute la hauteur de l'écran */
+html, body {
+    height: 100%;
+    width: 100%;
+}
+
+.auth-body {
+    background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb') 
+                no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* 3. C'EST ICI QUE LE CENTRAGE SE PASSE */
+.auth-center {
+    display: flex;           /* Active Flexbox */
+    justify-content: center; /* Centre horizontalement */
+    align-items: center;     /* Centre verticalement */
+    min-height: 100vh;       /* Oblige le conteneur à faire 100% de la hauteur de vue */
+    width: 100%;
+    padding: 20px;
+}
+
+/* 4. Style de la carte */
+.auth-card {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 20px;
+    padding: 40px;
+    width: 100%;
+    max-width: 400px; /* Empêche la carte d'être trop large */
+    text-align: center;
+    color: white;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* 5. Styles des éléments internes */
+.auth-card h1 {
+    font-weight: 300;
+    margin-bottom: 30px;
+    font-size: 2rem;
+    text-transform: capitalize;
+}
+
+.input-group {
+    text-align: left;
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    background: white;
+    color: #333;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: rgba(255, 255, 255, 0.85);
+}
+
+.footer-text {
+    margin-top: 20px;
+    font-size: 0.85rem;
+}
+
+.footer-text a {
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.error {
+    color: #ffcccc;
+    background: rgba(255, 0, 0, 0.2);
+    padding: 8px;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+}

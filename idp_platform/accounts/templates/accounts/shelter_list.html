@@ -1,0 +1,88 @@
+{% extends 'accounts/base.html' %}
+
+{% block title %}Logements Disponibles{% endblock %}
+
+{% block content %}
+<div style="padding: 30px; max-width: 1100px; margin: auto;">
+    <h1 style="text-align: center; color: white; margin-bottom: 20px;">🏠 Logements Disponibles</h1>
+    
+    <form method="GET" action="{% url 'find_shelter' %}" style="text-align: center; margin-bottom: 40px;">
+        <div style="display: flex; justify-content: center; align-items: center; gap: 10px;">
+            <input type="text" name="city" placeholder="Entrez une ville (ex: Yaoundé)..." 
+                   value="{{ city_query|default:'' }}"
+                   style="padding: 12px 20px; border-radius: 25px; border: none; width: 60%; font-size: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+            <button type="submit" style="padding: 12px 25px; border-radius: 25px; background: #2e70ff; color: white; border: none; cursor: pointer; font-weight: bold; transition: 0.3s;">
+                🔍 Rechercher
+            </button>
+        </div>
+    </form>
+
+    <div class="results-container">
+        {% for shelter in shelters %}
+        <div class="shelter-card" style="background: white; border-radius: 15px; display: flex; flex-wrap: wrap; overflow: hidden; margin-bottom: 25px; box-shadow: 0 10px 20px rgba(0,0,0,0.2); color: #333; min-height: 250px; transition: 0.3s;">
+            
+            <div style="flex: 1; min-width: 300px; position: relative;">
+                {% if shelter.image %}
+                    <img src="{{ shelter.image.url }}" style="width: 100%; height: 100%; min-height: 250px; object-fit: cover;" alt="Maison">
+                {% else %}
+                    <div style="width: 100%; height: 100%; min-height: 250px; background: #eee; display: flex; align-items: center; justify-content: center; color: #999;">
+                        📷 Pas de photo
+                    </div>
+                {% endif %}
+                <span style="position: absolute; top: 15px; left: 15px; background: rgba(46, 112, 255, 0.9); color: white; padding: 5px 15px; border-radius: 20px; font-weight: bold; font-size: 0.8em;">
+                    {{ shelter.city }}
+                </span>
+            </div>
+
+            <div style="flex: 1.5; padding: 25px; display: flex; flex-direction: column; justify-content: space-between; min-width: 300px;">
+                <div>
+                    <h2 style="margin: 0; color: #2e70ff;">📍 {{ shelter.quarter|default:"Quartier non précisé" }}</h2>
+                    <p style="font-size: 0.85em; color: #666; margin: 5px 0;">Proposé par : <strong>{{ shelter.owner.username }}</strong></p>
+                    
+                    <div style="display: flex; gap: 8px; margin: 15px 0;">
+                        {% if shelter.has_electricity %}<span style="background: #fdf2f2; padding: 4px 10px; border-radius: 5px; font-size: 0.75em; border: 1px solid #fee2e2;">💡 Électricité</span>{% endif %}
+                        {% if shelter.has_water %}<span style="background: #eff6ff; padding: 4px 10px; border-radius: 5px; font-size: 0.75em; border: 1px solid #dbeafe;">🚰 Eau</span>{% endif %}
+                        {% if shelter.has_wifi %}<span style="background: #f0fdf4; padding: 4px 10px; border-radius: 5px; font-size: 0.75em; border: 1px solid #dcfce7;">📡 Wi-Fi</span>{% endif %}
+                    </div>
+
+                    <p style="color: #444; line-height: 1.5;">{{ shelter.description|truncatewords:35 }}</p>
+                    <p style="margin: 10px 0;"><strong>👥 Capacité :</strong> {{ shelter.capacity }} places</p>
+                </div>
+
+                <div style="display: flex; gap: 10px; margin-top: 20px; padding-top: 15px; border-top: 1px solid #eee;">
+                    <a href="{% url 'send_request' shelter.id %}" 
+                       style="flex: 2; background: #28a745; color: white; text-align: center; padding: 12px; border-radius: 8px; text-decoration: none; font-weight: bold; transition: 0.3s;"
+                       onclick="return confirm('Confirmer l\'envoi de la demande officielle par email ?')">
+                       🤝 Demander ce refuge
+                    </a>
+                    
+                    {% if shelter.phone_contact %}
+                    <a href="https://wa.me/{{ shelter.phone_contact|cut:' ' }}?text=Bonjour, je vous contacte via Safe-Haven pour votre annonce à {{ shelter.city }} ({{ shelter.quarter }})." 
+                       target="_blank" 
+                       style="flex: 1; background: #25D366; color: white; text-align: center; padding: 12px; border-radius: 8px; text-decoration: none; font-weight: bold; display: flex; align-items: center; justify-content: center; gap: 5px;">
+                       <span>WhatsApp</span>
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+            {% if city_query %}
+            <div style="text-align: center; color: white; padding: 80px 20px;">
+                <p style="font-size: 1.5em; opacity: 0.9;">Aucun logement disponible pour "<strong>{{ city_query }}</strong>".</p>
+                <a href="{% url 'find_shelter' %}" style="color: #2e70ff; background: white; padding: 12px 25px; border-radius: 30px; text-decoration: none; font-weight: bold; display: inline-block; margin-top: 20px;">Afficher toutes les villes</a>
+            </div>
+            {% else %}
+            <div style="text-align: center; color: white; padding: 80px 20px;">
+                <p style="font-size: 1.2em; opacity: 0.8;">Utilisez la barre de recherche pour trouver un refuge dans votre ville.</p>
+            </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+    .shelter-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.4); }
+    .btn-request:hover { background: #218838 !important; }
+</style>
+{% endblock %}
